@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.web.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -27,7 +28,7 @@ public class ContratController {
         this.dtoMapper = dtoMapper;
     }
     @PostMapping("/add")
-    public Contrat addContrat(@RequestBody ContratDto contratDto) {
+    public Contrat addContrat(@Valid @RequestBody ContratDto contratDto) {
         return contratService.saveContrat(dtoMapper.toEntity(contratDto));
     }
     @GetMapping("/getAll")
@@ -41,7 +42,7 @@ public class ContratController {
                 .orElse(ResponseEntity.notFound().build());
     }
     @PutMapping("/update/{idContrat}")
-    public ResponseEntity<Contrat> updateContrat(@PathVariable Long idContrat, @RequestBody ContratDto contratDto) {
+    public ResponseEntity<Contrat> updateContrat(@PathVariable Long idContrat, @Valid @RequestBody ContratDto contratDto) {
         if (!contratService.existsContratById(idContrat)) {
             return ResponseEntity.notFound().build();
         }

@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.web.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -27,7 +28,7 @@ public class PaiementController {
         this.dtoMapper = dtoMapper;
     }
     @PostMapping("/add")
-    public Paiement addPaiement(@RequestBody PaiementDto paiementDto) {
+    public Paiement addPaiement(@Valid @RequestBody PaiementDto paiementDto) {
         return paiementService.savePaiement(dtoMapper.toEntity(paiementDto));
     }
     @GetMapping("/getAll")
@@ -41,7 +42,7 @@ public class PaiementController {
                 .orElse(ResponseEntity.notFound().build());
     }
     @PutMapping("/update/{idPaiement}")
-    public ResponseEntity<Paiement> updatePaiement(@PathVariable Long idPaiement, @RequestBody PaiementDto paiementDto) {
+    public ResponseEntity<Paiement> updatePaiement(@PathVariable Long idPaiement, @Valid @RequestBody PaiementDto paiementDto) {
         if (!paiementService.existsPaiementById(idPaiement)) {
             return ResponseEntity.notFound().build();
         }

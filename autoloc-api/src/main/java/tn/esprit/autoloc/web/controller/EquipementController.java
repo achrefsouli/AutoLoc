@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.web.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -27,7 +28,7 @@ public class EquipementController {
         this.dtoMapper = dtoMapper;
     }
     @PostMapping("/add")
-    public Equipement addEquipement(@RequestBody EquipementDto equipementDto) {
+    public Equipement addEquipement(@Valid @RequestBody EquipementDto equipementDto) {
         return equipementService.saveEquipement(dtoMapper.toEntity(equipementDto));
     }
     @GetMapping("/getAll")
@@ -41,7 +42,7 @@ public class EquipementController {
                 .orElse(ResponseEntity.notFound().build());
     }
     @PutMapping("/update/{idEquipement}")
-    public ResponseEntity<Equipement> updateEquipement(@PathVariable Long idEquipement, @RequestBody EquipementDto equipementDto) {
+    public ResponseEntity<Equipement> updateEquipement(@PathVariable Long idEquipement, @Valid @RequestBody EquipementDto equipementDto) {
         if (!equipementService.existsEquipementById(idEquipement)) {
             return ResponseEntity.notFound().build();
         }

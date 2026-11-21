@@ -1,5 +1,8 @@
 package tn.esprit.autoloc.web.dto;
 
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.PositiveOrZero;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,7 +16,12 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ContratDto {
+    @NotNull
+    @PastOrPresent
     private LocalDate dateSignature;
+    @NotNull
+    @PositiveOrZero
     private BigDecimal montantTotal;
+    @NotNull
     private Boolean valide;
 }
