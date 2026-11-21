@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.domain.Paiement;
 import tn.esprit.autoloc.service.PaiementService;
+import tn.esprit.autoloc.web.dto.DtoMapper;
+import tn.esprit.autoloc.web.dto.PaiementDto;
 
 import java.util.List;
 
@@ -19,12 +21,14 @@ import java.util.List;
 @RequestMapping("/api/Paiement")
 public class PaiementController {
     private final PaiementService paiementService;
-    public PaiementController(PaiementService paiementService) {
+    private final DtoMapper dtoMapper;
+    public PaiementController(PaiementService paiementService, DtoMapper dtoMapper) {
         this.paiementService = paiementService;
+        this.dtoMapper = dtoMapper;
     }
     @PostMapping("/add")
-    public Paiement addPaiement(@RequestBody Paiement paiement) {
-        return paiementService.savePaiement(paiement);
+    public Paiement addPaiement(@RequestBody PaiementDto paiementDto) {
+        return paiementService.savePaiement(dtoMapper.toEntity(paiementDto));
     }
     @GetMapping("/getAll")
     public List<Paiement> getAllPaiements() {
@@ -37,10 +41,11 @@ public class PaiementController {
                 .orElse(ResponseEntity.notFound().build());
     }
     @PutMapping("/update/{idPaiement}")
-    public ResponseEntity<Paiement> updatePaiement(@PathVariable Long idPaiement, @RequestBody Paiement paiement) {
+    public ResponseEntity<Paiement> updatePaiement(@PathVariable Long idPaiement, @RequestBody PaiementDto paiementDto) {
         if (!paiementService.existsPaiementById(idPaiement)) {
             return ResponseEntity.notFound().build();
         }
+        Paiement paiement = dtoMapper.toEntity(paiementDto);
         paiement.setIdPaiement(idPaiement);
         return ResponseEntity.ok(paiementService.updatePaiement(paiement));
     }

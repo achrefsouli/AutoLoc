@@ -24,6 +24,6 @@ public class Paiement {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 6)
     private modePaiement modePaiement;
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne
     Contrat contrat;
 }

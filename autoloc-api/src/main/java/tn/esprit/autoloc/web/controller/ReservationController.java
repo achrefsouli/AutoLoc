@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.service.ReservationService;
+import tn.esprit.autoloc.web.dto.DtoMapper;
+import tn.esprit.autoloc.web.dto.ReservationDto;
 
 import java.util.List;
 
@@ -19,12 +21,14 @@ import java.util.List;
 @RequestMapping("/api/Reservation")
 public class ReservationController {
     private final ReservationService reservationService;
-    public ReservationController(ReservationService reservationService) {
+    private final DtoMapper dtoMapper;
+    public ReservationController(ReservationService reservationService, DtoMapper dtoMapper) {
         this.reservationService = reservationService;
+        this.dtoMapper = dtoMapper;
     }
     @PostMapping("/add")
-    public Reservation addReservation(@RequestBody Reservation reservation) {
-        return reservationService.saveReservation(reservation);
+    public Reservation addReservation(@RequestBody ReservationDto reservationDto) {
+        return reservationService.saveReservation(dtoMapper.toEntity(reservationDto));
     }
     @GetMapping("/getAll")
     public List<Reservation> getAllReservations() {
@@ -37,10 +41,11 @@ public class ReservationController {
                 .orElse(ResponseEntity.notFound().build());
     }
     @PutMapping("/update/{idReservation}")
-    public ResponseEntity<Reservation> updateReservation(@PathVariable Long idReservation, @RequestBody Reservation reservation) {
+    public ResponseEntity<Reservation> updateReservation(@PathVariable Long idReservation, @RequestBody ReservationDto reservationDto) {
         if (!reservationService.existsReservationById(idReservation)) {
             return ResponseEntity.notFound().build();
         }
+        Reservation reservation = dtoMapper.toEntity(reservationDto);
         reservation.setIdReservation(idReservation);
         return ResponseEntity.ok(reservationService.updateReservation(reservation));
     }

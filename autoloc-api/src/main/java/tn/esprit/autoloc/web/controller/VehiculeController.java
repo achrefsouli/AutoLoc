@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.VehiculeService;
+import tn.esprit.autoloc.web.dto.DtoMapper;
+import tn.esprit.autoloc.web.dto.VehiculeDto;
 
 import java.util.List;
 
@@ -19,12 +21,14 @@ import java.util.List;
 @RequestMapping("/api/Vehicule")
 public class VehiculeController {
     private final VehiculeService vehiculeService;
-    public VehiculeController(VehiculeService vehiculeService) {
+    private final DtoMapper dtoMapper;
+    public VehiculeController(VehiculeService vehiculeService, DtoMapper dtoMapper) {
         this.vehiculeService = vehiculeService;
+        this.dtoMapper = dtoMapper;
     }
     @PostMapping("/add")
-    public Vehicule addVehicule(@RequestBody Vehicule vehicule) {
-        return vehiculeService.saveVehicule(vehicule);
+    public Vehicule addVehicule(@RequestBody VehiculeDto vehiculeDto) {
+        return vehiculeService.saveVehicule(dtoMapper.toEntity(vehiculeDto));
     }
     @GetMapping("/getAll")
     public List<Vehicule> getAllVehicules() {
@@ -37,10 +41,11 @@ public class VehiculeController {
                 .orElse(ResponseEntity.notFound().build());
     }
     @PutMapping("/update/{idVehicule}")
-    public ResponseEntity<Vehicule> updateVehicule(@PathVariable Long idVehicule, @RequestBody Vehicule vehicule) {
+    public ResponseEntity<Vehicule> updateVehicule(@PathVariable Long idVehicule, @RequestBody VehiculeDto vehiculeDto) {
         if (!vehiculeService.existsVehiculeById(idVehicule)) {
             return ResponseEntity.notFound().build();
         }
+        Vehicule vehicule = dtoMapper.toEntity(vehiculeDto);
         vehicule.setIdVehicule(idVehicule);
         return ResponseEntity.ok(vehiculeService.updateVehicule(vehicule));
     }

@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.service.MaintenanceService;
+import tn.esprit.autoloc.web.dto.DtoMapper;
+import tn.esprit.autoloc.web.dto.MaintenanceDto;
 
 import java.util.List;
 
@@ -19,12 +21,14 @@ import java.util.List;
 @RequestMapping("/api/Maintenance")
 public class MaintenanceController {
     private final MaintenanceService maintenanceService;
-    public MaintenanceController(MaintenanceService maintenanceService) {
+    private final DtoMapper dtoMapper;
+    public MaintenanceController(MaintenanceService maintenanceService, DtoMapper dtoMapper) {
         this.maintenanceService = maintenanceService;
+        this.dtoMapper = dtoMapper;
     }
     @PostMapping("/add")
-    public Maintenance addMaintenance(@RequestBody Maintenance maintenance) {
-        return maintenanceService.saveMaintenance(maintenance);
+    public Maintenance addMaintenance(@RequestBody MaintenanceDto maintenanceDto) {
+        return maintenanceService.saveMaintenance(dtoMapper.toEntity(maintenanceDto));
     }
     @GetMapping("/getAll")
     public List<Maintenance> getAllMaintenances() {
@@ -37,10 +41,11 @@ public class MaintenanceController {
                 .orElse(ResponseEntity.notFound().build());
     }
     @PutMapping("/update/{idMaintenance}")
-    public ResponseEntity<Maintenance> updateMaintenance(@PathVariable Long idMaintenance, @RequestBody Maintenance maintenance) {
+    public ResponseEntity<Maintenance> updateMaintenance(@PathVariable Long idMaintenance, @RequestBody MaintenanceDto maintenanceDto) {
         if (!maintenanceService.existsMaintenanceById(idMaintenance)) {
             return ResponseEntity.notFound().build();
         }
+        Maintenance maintenance = dtoMapper.toEntity(maintenanceDto);
         maintenance.setIdMaintenance(idMaintenance);
         return ResponseEntity.ok(maintenanceService.updateMaintenance(maintenance));
     }

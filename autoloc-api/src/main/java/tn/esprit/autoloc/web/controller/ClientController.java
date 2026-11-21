@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.service.ClientService;
+import tn.esprit.autoloc.web.dto.ClientDto;
+import tn.esprit.autoloc.web.dto.DtoMapper;
 
 import java.util.List;
 
@@ -19,12 +21,14 @@ import java.util.List;
 @RequestMapping("/api/Client")
 public class ClientController {
     private final ClientService clientService;
-    public ClientController(ClientService clientService) {
+    private final DtoMapper dtoMapper;
+    public ClientController(ClientService clientService, DtoMapper dtoMapper) {
         this.clientService = clientService;
+        this.dtoMapper = dtoMapper;
     }
     @PostMapping("/add")
-    public Client addClient(@RequestBody Client client) {
-        return clientService.saveClient(client);
+    public Client addClient(@RequestBody ClientDto clientDto) {
+        return clientService.saveClient(dtoMapper.toEntity(clientDto));
     }
     @GetMapping("/getAll")
     public List<Client> getAllClients() {
@@ -37,10 +41,11 @@ public class ClientController {
                 .orElse(ResponseEntity.notFound().build());
     }
     @PutMapping("/update/{idClient}")
-    public ResponseEntity<Client> updateClient(@PathVariable Long idClient, @RequestBody Client client) {
+    public ResponseEntity<Client> updateClient(@PathVariable Long idClient, @RequestBody ClientDto clientDto) {
         if (!clientService.existsClientById(idClient)) {
             return ResponseEntity.notFound().build();
         }
+        Client client = dtoMapper.toEntity(clientDto);
         client.setIdClient(idClient);
         return ResponseEntity.ok(clientService.updateClient(client));
     }

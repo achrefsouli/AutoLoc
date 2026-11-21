@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.service.EquipementService;
+import tn.esprit.autoloc.web.dto.DtoMapper;
+import tn.esprit.autoloc.web.dto.EquipementDto;
 
 import java.util.List;
 
@@ -19,12 +21,14 @@ import java.util.List;
 @RequestMapping("/api/Equipement")
 public class EquipementController {
     private final EquipementService equipementService;
-    public EquipementController(EquipementService equipementService) {
+    private final DtoMapper dtoMapper;
+    public EquipementController(EquipementService equipementService, DtoMapper dtoMapper) {
         this.equipementService = equipementService;
+        this.dtoMapper = dtoMapper;
     }
     @PostMapping("/add")
-    public Equipement addEquipement(@RequestBody Equipement equipement) {
-        return equipementService.saveEquipement(equipement);
+    public Equipement addEquipement(@RequestBody EquipementDto equipementDto) {
+        return equipementService.saveEquipement(dtoMapper.toEntity(equipementDto));
     }
     @GetMapping("/getAll")
     public List<Equipement> getAllEquipements() {
@@ -37,10 +41,11 @@ public class EquipementController {
                 .orElse(ResponseEntity.notFound().build());
     }
     @PutMapping("/update/{idEquipement}")
-    public ResponseEntity<Equipement> updateEquipement(@PathVariable Long idEquipement, @RequestBody Equipement equipement) {
+    public ResponseEntity<Equipement> updateEquipement(@PathVariable Long idEquipement, @RequestBody EquipementDto equipementDto) {
         if (!equipementService.existsEquipementById(idEquipement)) {
             return ResponseEntity.notFound().build();
         }
+        Equipement equipement = dtoMapper.toEntity(equipementDto);
         equipement.setIdEquipement(idEquipement);
         return ResponseEntity.ok(equipementService.updateEquipement(equipement));
     }

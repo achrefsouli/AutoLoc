@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.service.EmployeService;
+import tn.esprit.autoloc.web.dto.DtoMapper;
+import tn.esprit.autoloc.web.dto.EmployeDto;
 
 import java.util.List;
 
@@ -19,12 +21,14 @@ import java.util.List;
 @RequestMapping("/api/Employe")
 public class EmployeController {
     private final EmployeService employeService;
-    public EmployeController(EmployeService employeService) {
+    private final DtoMapper dtoMapper;
+    public EmployeController(EmployeService employeService, DtoMapper dtoMapper) {
         this.employeService = employeService;
+        this.dtoMapper = dtoMapper;
     }
     @PostMapping("/add")
-    public Employe addEmploye(@RequestBody Employe employe) {
-        return employeService.saveEmploye(employe);
+    public Employe addEmploye(@RequestBody EmployeDto employeDto) {
+        return employeService.saveEmploye(dtoMapper.toEntity(employeDto));
     }
     @GetMapping("/getAll")
     public List<Employe> getAllEmployes() {
@@ -37,10 +41,11 @@ public class EmployeController {
                 .orElse(ResponseEntity.notFound().build());
     }
     @PutMapping("/update/{idEmploye}")
-    public ResponseEntity<Employe> updateEmploye(@PathVariable Long idEmploye, @RequestBody Employe employe) {
+    public ResponseEntity<Employe> updateEmploye(@PathVariable Long idEmploye, @RequestBody EmployeDto employeDto) {
         if (!employeService.existsEmployeById(idEmploye)) {
             return ResponseEntity.notFound().build();
         }
+        Employe employe = dtoMapper.toEntity(employeDto);
         employe.setIdEmploye(idEmploye);
         return ResponseEntity.ok(employeService.updateEmploye(employe));
     }

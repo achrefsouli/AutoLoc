@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.service.AgenceService;
+import tn.esprit.autoloc.web.dto.AgenceDto;
+import tn.esprit.autoloc.web.dto.DtoMapper;
 
 import java.util.List;
 
@@ -19,12 +21,14 @@ import java.util.List;
 @RequestMapping("/api/Agence")
 public class AgenceController {
     private final AgenceService agenceService;
-    public AgenceController(AgenceService agenceService) {
+    private final DtoMapper dtoMapper;
+    public AgenceController(AgenceService agenceService, DtoMapper dtoMapper) {
         this.agenceService = agenceService;
+        this.dtoMapper = dtoMapper;
     }
     @PostMapping("/add")
-    public Agence addAgence(@RequestBody Agence agence) {
-        return agenceService.saveAgence(agence);
+    public Agence addAgence(@RequestBody AgenceDto agenceDto) {
+        return agenceService.saveAgence(dtoMapper.toEntity(agenceDto));
     }
     @GetMapping("/getAll")
     public List<Agence> getAllAgences() {
@@ -37,10 +41,11 @@ public class AgenceController {
                 .orElse(ResponseEntity.notFound().build());
     }
     @PutMapping("/update/{idAgence}")
-    public ResponseEntity<Agence> updateAgence(@PathVariable Long idAgence, @RequestBody Agence agence) {
+    public ResponseEntity<Agence> updateAgence(@PathVariable Long idAgence, @RequestBody AgenceDto agenceDto) {
         if (!agenceService.existsAgenceById(idAgence)) {
             return ResponseEntity.notFound().build();
         }
+        Agence agence = dtoMapper.toEntity(agenceDto);
         agence.setIdAgence(idAgence);
         return ResponseEntity.ok(agenceService.updateAgence(agence));
     }

@@ -4,7 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
@@ -23,6 +22,6 @@ public class Maintenance {
     private LocalDate dateDebut;
     @Column(nullable = false, unique = true)
     private LocalDate dateFin;
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne
     Vehicule vehicule;
 }
