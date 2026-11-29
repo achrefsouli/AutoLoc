@@ -3,6 +3,7 @@ package tn.esprit.autoloc.service;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Reservation;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -29,5 +30,13 @@ public class ReservationService {
     }
     public boolean existsReservationById(Long idReservation) {
         return this.reservationRepository.existsById(idReservation);
+    }
+
+    public List<Reservation> findReservationsDateDebutApres(LocalDate date) {
+        return this.reservationRepository.findByDateDebutAfter(date);
+    }
+
+    public List<Reservation> findReservationsDateFinAvant(LocalDate date) {
+        return this.reservationRepository.findByDateFinBefore(date);
     }
 }

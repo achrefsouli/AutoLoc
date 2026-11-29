@@ -2,9 +2,12 @@ package tn.esprit.autoloc.service;
 
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -72,5 +75,57 @@ public class VehiculeService {
             return this.vehiculeRepository.save(vehicule);
         }
         return null;
+    }
+
+    public List<Vehicule> findVehiculesByMarque(String marque) {
+        return this.vehiculeRepository.findByMarque(marque);
+    }
+
+    public List<Vehicule> findVehiculesByCategorie(CategorieVehicule categorie) {
+        return this.vehiculeRepository.findByCategorie(categorie);
+    }
+
+    public List<Vehicule> findVehiculesDisponibles() {
+        return this.vehiculeRepository.findByStatut(StatutVehicule.DISPONIBLE);
+    }
+
+    public List<Vehicule> findVehiculesByMarqueContenant(String chaine) {
+        return this.vehiculeRepository.findByMarqueContaining(chaine);
+    }
+
+    public List<Vehicule> findVehiculesByModeleCommencantPar(String chaine) {
+        return this.vehiculeRepository.findByModeleStartingWith(chaine);
+    }
+
+    public List<Vehicule> findVehiculesTarifSuperieurA(BigDecimal tarif) {
+        return this.vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    public List<Vehicule> findVehiculesTarifInferieurA(BigDecimal tarif) {
+        return this.vehiculeRepository.findByTarifJournalierLessThan(tarif);
+    }
+
+    public List<Vehicule> findVehiculesTarifSuperieurOuEgalA(BigDecimal tarif) {
+        return this.vehiculeRepository.findByTarifJournalierGreaterThanEqual(tarif);
+    }
+
+    public List<Vehicule> findVehiculesByMarqueEtStatut(String marque, StatutVehicule statut) {
+        return this.vehiculeRepository.findByMarqueAndStatut(marque, statut);
+    }
+
+    public List<Vehicule> findVehiculesByCategories(List<CategorieVehicule> categories) {
+        return this.vehiculeRepository.findByCategorieIn(categories);
+    }
+
+    public List<Vehicule> findVehiculesByMarqueEtTarifInferieurA(String marque, BigDecimal tarif) {
+        return this.vehiculeRepository.findByMarqueAndTarifJournalierLessThan(marque, tarif);
+    }
+
+    public List<Vehicule> findVehiculesDisponiblesTriTarifAsc() {
+        return this.vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
+
+    public List<Vehicule> findVehiculesTriTarifDesc() {
+        return this.vehiculeRepository.findAllByOrderByTarifJournalierDesc();
     }
 }

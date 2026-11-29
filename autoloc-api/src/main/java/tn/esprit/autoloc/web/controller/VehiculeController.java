@@ -10,12 +10,16 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import tn.esprit.autoloc.domain.CategorieVehicule;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.VehiculeService;
 import tn.esprit.autoloc.web.dto.DtoMapper;
 import tn.esprit.autoloc.web.dto.VehiculeDto;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -84,5 +88,70 @@ public class VehiculeController {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(vehicule);
+    }
+
+    @GetMapping("/marque/{marque}")
+    public List<Vehicule> findVehiculesByMarque(@PathVariable String marque) {
+        return vehiculeService.findVehiculesByMarque(marque);
+    }
+
+    @GetMapping("/categorie/{categorie}")
+    public List<Vehicule> findVehiculesByCategorie(@PathVariable CategorieVehicule categorie) {
+        return vehiculeService.findVehiculesByCategorie(categorie);
+    }
+
+    @GetMapping("/disponibles")
+    public List<Vehicule> findVehiculesDisponibles() {
+        return vehiculeService.findVehiculesDisponibles();
+    }
+
+    @GetMapping("/marqueContient/{chaine}")
+    public List<Vehicule> findVehiculesByMarqueContenant(@PathVariable String chaine) {
+        return vehiculeService.findVehiculesByMarqueContenant(chaine);
+    }
+
+    @GetMapping("/modeleCommence/{chaine}")
+    public List<Vehicule> findVehiculesByModeleCommencantPar(@PathVariable String chaine) {
+        return vehiculeService.findVehiculesByModeleCommencantPar(chaine);
+    }
+
+    @GetMapping("/tarifSuperieur/{tarif}")
+    public List<Vehicule> findVehiculesTarifSuperieurA(@PathVariable BigDecimal tarif) {
+        return vehiculeService.findVehiculesTarifSuperieurA(tarif);
+    }
+
+    @GetMapping("/tarifInferieur/{tarif}")
+    public List<Vehicule> findVehiculesTarifInferieurA(@PathVariable BigDecimal tarif) {
+        return vehiculeService.findVehiculesTarifInferieurA(tarif);
+    }
+
+    @GetMapping("/tarifSuperieurOuEgal/{tarif}")
+    public List<Vehicule> findVehiculesTarifSuperieurOuEgalA(@PathVariable BigDecimal tarif) {
+        return vehiculeService.findVehiculesTarifSuperieurOuEgalA(tarif);
+    }
+
+    @GetMapping("/marqueEtDisponible/{marque}")
+    public List<Vehicule> findVehiculesByMarqueEtDisponible(@PathVariable String marque) {
+        return vehiculeService.findVehiculesByMarqueEtStatut(marque, StatutVehicule.DISPONIBLE);
+    }
+
+    @GetMapping("/categories")
+    public List<Vehicule> findVehiculesByCategories(@RequestParam List<CategorieVehicule> categories) {
+        return vehiculeService.findVehiculesByCategories(categories);
+    }
+
+    @GetMapping("/marqueEtTarifInferieur/{marque}/{tarif}")
+    public List<Vehicule> findVehiculesByMarqueEtTarifInferieurA(@PathVariable String marque, @PathVariable BigDecimal tarif) {
+        return vehiculeService.findVehiculesByMarqueEtTarifInferieurA(marque, tarif);
+    }
+
+    @GetMapping("/disponiblesTriTarifAsc")
+    public List<Vehicule> findVehiculesDisponiblesTriTarifAsc() {
+        return vehiculeService.findVehiculesDisponiblesTriTarifAsc();
+    }
+
+    @GetMapping("/triTarifDesc")
+    public List<Vehicule> findVehiculesTriTarifDesc() {
+        return vehiculeService.findVehiculesTriTarifDesc();
     }
 }

@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.web.controller;
 
 import jakarta.validation.Valid;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -10,12 +11,14 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.service.MaintenanceService;
 import tn.esprit.autoloc.web.dto.DtoMapper;
 import tn.esprit.autoloc.web.dto.MaintenanceDto;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -57,5 +60,12 @@ public class MaintenanceController {
         }
         maintenanceService.deleteMaintenanceById(idMaintenance);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/dateFinEntre")
+    public List<Maintenance> findMaintenancesDateFinEntre(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return maintenanceService.findMaintenancesDateFinEntre(debut, fin);
     }
 }

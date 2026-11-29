@@ -30,4 +30,12 @@ public class AgenceService {
     public boolean existsAgenceById(Long idAgence) {
         return this.agenceRepository.existsById(idAgence);
     }
+
+    public List<Agence> findAgencesByVille(String ville) {
+        return this.agenceRepository.findByVille(ville);
+    }
+
+    public List<Agence> findAgencesByNomSeTerminantPar(String chaine) {
+        return this.agenceRepository.findByNomEndingWith(chaine);
+    }
 }

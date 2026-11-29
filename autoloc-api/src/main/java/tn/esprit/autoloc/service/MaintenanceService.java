@@ -3,6 +3,7 @@ package tn.esprit.autoloc.service;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Maintenance;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -29,5 +30,9 @@ public class MaintenanceService {
     }
     public boolean existsMaintenanceById(Long idMaintenance) {
         return this.maintenanceRepository.existsById(idMaintenance);
+    }
+
+    public List<Maintenance> findMaintenancesDateFinEntre(LocalDate debut, LocalDate fin) {
+        return this.maintenanceRepository.findByDateFinBetween(debut, fin);
     }
 }

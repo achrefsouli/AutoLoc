@@ -58,4 +58,14 @@ public class AgenceController {
         agenceService.deleteAgenceById(idAgence);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/ville/{ville}")
+    public List<Agence> findAgencesByVille(@PathVariable String ville) {
+        return agenceService.findAgencesByVille(ville);
+    }
+
+    @GetMapping("/nomSeTermine/{chaine}")
+    public List<Agence> findAgencesByNomSeTerminantPar(@PathVariable String chaine) {
+        return agenceService.findAgencesByNomSeTerminantPar(chaine);
+    }
 }
