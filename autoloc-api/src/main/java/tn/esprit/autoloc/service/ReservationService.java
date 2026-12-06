@@ -39,4 +39,12 @@ public class ReservationService {
     public List<Reservation> findReservationsDateFinAvant(LocalDate date) {
         return this.reservationRepository.findByDateFinBefore(date);
     }
+
+    public List<Reservation> getReservationsByClient(Long idClient) {
+        return this.reservationRepository.getReservationsByClient(idClient);
+    }
+
+    public List<Object[]> countReservationsByClient() {
+        return this.reservationRepository.countReservationsByClient();
+    }
 }

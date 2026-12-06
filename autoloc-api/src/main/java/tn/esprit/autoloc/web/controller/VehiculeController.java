@@ -154,4 +154,14 @@ public class VehiculeController {
     public List<Vehicule> findVehiculesTriTarifDesc() {
         return vehiculeService.findVehiculesTriTarifDesc();
     }
+
+    @GetMapping("/byAgence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
+
+    @GetMapping("/countByAgence")
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeService.countVehiculesByAgence();
+    }
 }

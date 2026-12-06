@@ -128,4 +128,12 @@ public class VehiculeService {
     public List<Vehicule> findVehiculesTriTarifDesc() {
         return this.vehiculeRepository.findAllByOrderByTarifJournalierDesc();
     }
+
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return this.vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+
+    public List<Object[]> countVehiculesByAgence() {
+        return this.vehiculeRepository.countVehiculesByAgence();
+    }
 }
